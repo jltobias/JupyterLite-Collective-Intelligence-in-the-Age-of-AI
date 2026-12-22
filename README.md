@@ -8,6 +8,12 @@
 
 This atlas follows **collective intelligence**, the ability of people to combine what they know, solve problems and revise decisions together. It begins with a grain account pressed into clay and ends with that fictional flood map. Along the way, you can turn a globe, inspect a nineteenth-century street map, test a crowd’s estimate and change the terrain beneath a forecast.
 
+## Explore the CC0 archive
+
+At each stop, switch from the locator to **Archive** to inspect a historical map, a later reconstruction or a regional comparison. Select the image to enlarge it. The **Data** tab links to a collection or dataset alongside the notebook. **Videos** streams a CC0 film on demand, and **Images** opens photographs and objects. [Source records, dates and CC0 declarations](REFERENCES.md#archive) distinguish period material from modern examples.
+
+Try [tracing the 1659 map of Peru](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=khipu&view=archive), [watching wave fronts in the North Sea](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=waves&tab=Videos) or [comparing two views of Nairobi](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=review&tab=Images). The wave video is a comparison for the Marshall Islands chapter. The Nairobi images provide context for the fictional forecast.
+
 ## Three ways into the story
 
 Each stop pairs its narrative with a **Related research** finding. Open **References** to compare studies or **Study notes and sources** to see the methods and limits. The [expanded review](REFERENCES.md#comparisons) brings together 30 additional papers.
@@ -76,7 +82,7 @@ In [their UNESCO essay](https://www.unesco.org/en/articles/ai-and-education-coll
 
 **Explore online.** [Start the tour on GitHub Pages](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/), [turn the globe](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=waves&view=globe), [test a crowd’s estimate](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=crowd&tab=Data) or [change the 3D terrain](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/relief.html). Select **Maps**, **Data**, **Videos**, **Images** or **References** at any stop. You can bookmark or share the address of a stop with its current tab and map view.
 
-**Local tour.** Download or clone this repository and open [storymap/index.html](storymap/index.html) in a browser. The timeline, maps, globe and chart work offline. External collections and videos need internet access.
+**Local tour.** Download or clone this repository and open [storymap/index.html](storymap/index.html) in a browser. The timeline, maps, globe, chart and local image previews work offline. External collections and videos need internet access.
 
 **Book and browser lab.** From the project directory in a Python environment with Jupyter commands on the path, run the following. The build executes the notebooks and assembles the site locally.
 
@@ -92,7 +98,7 @@ The linked tour, reader and lab follow [Geography of Knowledge and Power](https:
 
 ## Sources and reuse
 
-- **Images.** [Cover art and generation prompt](assets/SPLASH_PROMPT.md) · OpenAI-generated illustration for this project, CC0 to the extent of project-held rights. The two unmodified museum photographs are from The Metropolitan Museum of Art, [1988.433.2](https://www.metmuseum.org/art/collection/search/327384) and [2013.740](https://www.metmuseum.org/art/collection/search/78642), under [The Met’s CC0 Open Access program](https://www.metmuseum.org/hubs/open-access). [Full credits and license links](REFERENCES.md#credits)
+- **Images.** [Cover art and generation prompt](assets/SPLASH_PROMPT.md) · OpenAI-generated illustration for this project, CC0 to the extent of project-held rights. The [CC0 archive](REFERENCES.md#archive) lists the additional previews, data and films by stop. The first two museum photographs are from The Metropolitan Museum of Art, [1988.433.2](https://www.metmuseum.org/art/collection/search/327384) and [2013.740](https://www.metmuseum.org/art/collection/search/78642), under [The Met’s CC0 Open Access program](https://www.metmuseum.org/hubs/open-access). [Full credits and license links](REFERENCES.md#credits)
 - **Maps and numbers.** Made with [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), [public domain](https://www.naturalearthdata.com/about/terms-of-use/), exterior rings only. The chart uses [Galton’s 1907 distribution table](https://doi.org/10.1038/075450a0). Place markers are approximate. Exercise data and relief heights are invented except where labeled. [Data notes](REFERENCES.md#credits)
 - **Citizen science.** The [chapter 09 exercise](book/09-teams.ipynb) uses invented counts. [Gonzalo et al. (2023)](REFERENCES.md#cop25) and the [UNDP pilot](REFERENCES.md#climate) provide comparisons. No student records, study tables or survey files are included.
 - **Reading and media.** The [literature review](REFERENCES.md) distinguishes research, commentary and scenarios. It records [search coverage and access limits](REFERENCES.md#search). Linked works retain their own terms. No external video, map tiles or article text are bundled.

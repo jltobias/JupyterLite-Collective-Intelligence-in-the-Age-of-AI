@@ -19,6 +19,8 @@ byId('prev').onclick = () => navigate(current - 1);
 byId('next').onclick = () => navigate(current + 1);
 byId('flat').onclick = () => navigate(current, 'map');
 byId('round').onclick = () => navigate(current, 'globe');
+byId('historic').onclick = () => navigate(current, 'archive', 'Maps');
+initViewer();
 byId('jump').onchange = event => navigate(+event.target.value);
 stops.forEach((stop, i) => {
   const button = document.createElement('button');
@@ -70,6 +72,7 @@ function plotGuesses(panel) {
 
 function showResources(stop, file) {
   const panel = byId('detail');
+  panel.replaceChildren();
   const read = link('Sources and credits for this stop', references + '#' + stop.slug);
   const relief = link('Explore the fictional 3D flood map', 'relief.html');
   panel.setAttribute('aria-labelledby', 'tab-' + tab);
@@ -81,47 +84,30 @@ function showResources(stop, file) {
   if (tab === 'Maps') {
     const note = stop.lat == null ? 'This distributed study has no single map pin.' :
       'Approximate locator · ' + stop.lat + '° latitude, ' + stop.lon + '° longitude. Small islands can disappear at this scale.';
-    const more = {soho: 'Inspect the street map · ' + source('snow'), waves: 'Compare GPS tracks · ' + source('nav'),
-      kibera: source('tools'), orbit:relief, review:relief};
-    panel.innerHTML = '<p>' + note + '</p>' + (more[stop.slug] || read);
+    panel.innerHTML = '<p>' + note + '</p>' + read;
   } else if (tab === 'Data') {
     panel.innerHTML = '<p>' + stop.data + '</p>' + link('Download the exercise and its data', '../book/' + file + '.ipynb');
     if (built) panel.querySelector('a').href = '../lite/files/' + file + '.ipynb';
     if (stop.slug === 'crowd') plotGuesses(panel);
-    if (stop.slug === 'teams') {
-      panel.innerHTML += '<p><b>Research comparison · Spain, 2019</b></p><p>Compare the fictional park exercise with the student network in figure 3 of the COP25 study. The paper and dataset are external links only.</p><p>' + source('students') + ' · ' + source('cop25') + '</p>';
-    }
-    if (stop.slug === 'kibera') panel.innerHTML += '<p>' + source('itu') + '</p>';
-    if (stop.slug === 'review' || stop.slug === 'kibera') {
-      panel.innerHTML += '<p><b>Field comparison · Tana River County</b></p>' +
-        '<p>UNDP reports a survey of 15 wards by 43 scouts. They recorded 1,243 water sources and 684 social amenities. What would you need to estimate the share they missed?</p>' +
-        '<p>' + source('water') + ' · ' + link('Report and data notes', references + '#climate') + '</p>';
-    }
     if (stop.slug === 'review' || stop.slug === 'orbit') panel.innerHTML += '<p>' + relief + '</p>';
-  } else if (tab === 'Videos') {
-    panel.innerHTML = '<p>' + source(stop.video) + '</p>Watch at the source. The host’s terms apply. ' + read;
-    if (stop.slug === 'demo') panel.innerHTML += '<p>Pair with ' + source('ted') + '.</p>';
-  } else if (tab === 'Images') {
-    const local = {grain:'Impressed circles and incised signs on a clay tablet',print:'The folded Japanese woodblock book open across several pages'}[stop.slug];
-    panel.innerHTML = (local ? '<img alt="' + local + '" src="../assets/' + stop.slug + '.jpg">' : '') +
-      '<p>' + source(stop.image) + '</p><p>' + stop.caption + '</p>' +
-      (local ? 'Photo courtesy of The Metropolitan Museum of Art, CC0. ' : 'View at the source. The host’s terms apply. ') + read;
-  } else {
+  } else if (tab === 'References') {
     const list = keys => '<ul>' + keys.map(k => '<li>' + source(k) + '</li>').join('') + '</ul>';
     panel.innerHTML = '<p><strong>Compare the evidence</strong></p><p>' + stop.research.compare + '</p>' +
       list(stop.research.studies) + '<strong>Sources for this stop</strong>' + list(stop.refs) + read;
   }
+  showArchive(stop, panel);
 }
 
 function locate() {
+  if (byId('map').hidden) return;
   drawMap(byId('map'), stops, current, view, i => navigate(i));
 }
 
 function render() {
   const params = new URLSearchParams(location.hash.slice(1));
   const i = Math.max(0, stops.findIndex(s => s.slug === params.get('stop')));
-  const mode = params.get('view') === 'globe' ? 'globe' : 'map';
-  const redraw = i !== current || mode !== view;
+  const mode = ['globe', 'archive'].includes(params.get('view')) ? params.get('view') : 'map';
+  const redraw = i !== current || mode !== view || byId('map').hidden;
   current = i;
   view = mode;
   tab = tabs.includes(params.get('tab')) ? params.get('tab') : 'Maps';

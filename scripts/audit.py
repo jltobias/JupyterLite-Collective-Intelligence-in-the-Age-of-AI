@@ -6,6 +6,7 @@ import re
 
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
+from credits import catalog, index
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,13 +31,30 @@ def audit():
     references = (ROOT / "REFERENCES.md").read_text(encoding="utf-8")
     guide = BeautifulSoup(markdown.render(references), "html.parser")
     cited = {a["href"] for a in guide.select("a[href]")}
+    archive = catalog()
+    require(index(archive) in references, "Refresh the CC0 index with python scripts/credits.py")
+    media = {}
+    for slug, items in archive.items():
+        require({r["tab"] for r in items} == {"Maps", "Images", "Videos", "Data"}, f"Missing media: {slug}")
+        for item in items:
+            require("CC0" in item["credit"] and item["licenseUrl"] in cited and item["url"] in cited,
+                    f"Review CC0 evidence and attribution: {item['title']}")
+            if item["tab"] == "Videos":
+                require(item["play"].startswith("https://upload.wikimedia.org/wikipedia/commons/")
+                        and item["play"] in cited, f"Check video source: {slug}")
+            if item["tab"] in ("Maps", "Images") or "file" in item:
+                name = "assets/" + item["file"]
+                require(item["download"] in cited and item["sha256"] == media.get(name, item["sha256"]),
+                        f"Check preview: {name}")
+                media[name] = item["sha256"]
     for href in cited:
         if href.startswith("#"):
             require(guide.find(id=href[1:]), f"Missing source guide section: {href}")
         elif not href.startswith(("https:", "http:")):
             require((ROOT / href.split("#")[0]).is_file(), f"Missing referenced file: {href}")
 
-    for name, expected in REVIEWED.items():
+    reviewed = {**media, **REVIEWED}
+    for name, expected in reviewed.items():
         data = (ROOT / name).read_bytes()
         if name.endswith(".js"):
             data = data.replace(b"\r\n", b"\n")
@@ -48,13 +66,14 @@ def audit():
             if not path.is_file() or {"_build", ".ipynb_checkpoints"}.intersection(path.parts):
                 continue
             name = path.relative_to(ROOT).as_posix()
-            if name not in REVIEWED and name != "assets/SPLASH_PROMPT.md":
+            if name not in reviewed and name != "assets/SPLASH_PROMPT.md":
                 require(folder != "assets" and path.suffix in {".css", ".html", ".js", ".md", ".ipynb", ".yml"},
                         f"Review the source and license of {name}")
 
     tour = (ROOT / "storymap/tour.js").read_text(encoding="utf-8")
     sources, stops = tour.split("const stops = ")
     stops = json.loads(stops.strip().removesuffix(";"))
+    require(list(archive) == [s["slug"] for s in stops], "Media order must match the StoryMap")
     records = {key: json.loads(values) for key, values in
                re.findall(r"^\s*(\w+):\s*(\[.+\]),?$", sources, re.M)}
     urls = set(re.findall(r'"(https?://[^"]+)"', sources))
@@ -94,7 +113,8 @@ def audit():
     external = {url for url in urls if not url.startswith(PROJECT_LINKS)}
     missing = external - cited
     require(not missing, f"Add to REFERENCES.md: {sorted(missing)}")
-    print(f"Checked {len(REVIEWED)} files, {len(stops)} chapters and stops, {len(external)} external links.")
+    print(f"Checked {len(reviewed)} files, {len(stops)} chapters and stops, "
+          f"{sum(map(len, archive.values()))} CC0 entries and {len(external)} reading links.")
 
 
 if __name__ == "__main__":

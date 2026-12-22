@@ -8,6 +8,8 @@
   <script defer src="land.js"></script>
   <script defer src="map.js"></script>
   <script defer src="tour.js"></script>
+  <script defer src="archive.js"></script>
+  <script defer src="viewer.js"></script>
   <script defer src="atlas.js"></script>
 </head>
 <body>
@@ -39,9 +41,10 @@
     <section aria-label="Explore this stop">
       <figure>
         <div class="place"><b id="place"></b>
-          <div class="switch"><button id="flat">2D map</button><button id="round">Globe</button></div>
+          <div class="switch" id="modes"><button id="flat">2D map</button><button id="round">Globe</button><button id="historic">Archive</button></div>
         </div>
         <canvas width="760" height="380" id="map">Use the timeline or stop menu to select a place.</canvas>
+        <div id="screen" hidden></div>
         <figcaption id="hint"></figcaption>
       </figure>
       <div id="tabs" role="tablist" aria-label="Sources and activities"></div>
@@ -54,6 +57,15 @@
     </aside>
   </div>
 </main>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-tools">
+    <b id="viewer-title"></b>
+    <button id="zoom" type="button">Zoom in</button>
+    <a id="full-file" target="_blank" rel="noopener">Open file</a>
+    <button id="close-viewer" type="button" autofocus>Close</button>
+  </div>
+  <div id="sheet" tabindex="0"><img id="enlarged" alt=""></div>
+</dialog>
 <footer>Made with <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/">Natural Earth</a> · Approximate locations · Timeline spaced by chapter · <a id="credits" href="../REFERENCES.md#credits">Data and art credits</a></footer>
 </body>
 </html>
