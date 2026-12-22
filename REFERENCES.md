@@ -1,6 +1,6 @@
 # How people learn to think together
 
-**A narrative literature review and source guide** · 22 December 2026 · [Book introduction](book/intro.md) · [Research comparisons](#comparisons) · [CC0 archive](#archive) · [Chapter sources](#chapters) · [Maps, data and rights](#credits) · [Search record](#search)
+**A narrative literature review and source guide** · 22 December 2026 · [Book introduction](book/intro.md) · [Deep time](#origins) · [Research comparisons](#comparisons) · [CC0 archive](#archive) · [Chapter sources](#chapters) · [Maps, data and rights](#credits) · [Search record](#search)
 
 What would persuade you to change a map? A second map might help. A second map traced from the first tells you much less. The history of collective intelligence is partly a history of how people preserve those distinctions as knowledge moves from one person, place or medium to another.
 
@@ -43,6 +43,41 @@ The comparison group can change the answer. An assistant may help someone perfor
 
 - Vaccaro, M., Almaatouq, A., & Malone, T. (2024). [When combinations of humans and AI are useful: A systematic review and meta-analysis](https://doi.org/10.1038/s41562-024-02024-1). *Nature Human Behaviour*, 8, 2293–2303. [PubMed 39468277](https://pubmed.ncbi.nlm.nih.gov/39468277/) · [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC11659167/). Across **106 experimental studies and 370 effect sizes**, the combination on average fell below the better solo performer (Hedges’ *g* = −0.23, 95% CI −0.39 to −0.07). Content creation looked more promising than decision tasks. The search covered January 2020 through June 2023. Designs varied and publication bias was possible. Current agent teams need their own tests.
 - For a classroom replication of the **question**, ask one group to work independently, one to share a single AI suggestion and one to exchange reasons after private answers. Hold the task and time budget constant. Record error, range of ideas, source overlap and whose corrections survive. Repeat on new tasks. Small class results describe that class.
+
+<a id="origins"></a>
+
+## How far back can we trace shared knowledge?
+
+The [Deep time clock](storymap/evolution.html) compares three spans ending in 2026. A stone tool can preserve the sequence of a maker’s actions. Inferring how another person learned those actions takes a second kind of evidence. Experiments let us vary what a learner can see or hear. The archaeological record lets us ask which explanations fit the surviving traces.
+
+- Harmand, S., et al. (2015). [3.3-million-year-old stone tools from Lomekwi 3, West Turkana, Kenya](https://doi.org/10.1038/nature14464). *Nature*, 521, 310–315. These tools predate our own species. Their age sets the scale of the clock and leaves open when teaching began.
+- Morgan, T. J. H., et al. (2015). [Experimental evidence for the co-evolution of hominin tool-making teaching and language](https://doi.org/10.1038/ncomms7029). *Nature Communications*, 6, 6029. Researchers varied how 184 modern learners passed on a stone-flaking skill. Teaching helped in the experiment. It cannot establish that the Lomekwi makers taught or spoke.
+- Paige, J., & Perreault, C. (2024). [3.3 million years of stone tool complexity suggests that cumulative culture began during the Middle Pleistocene](https://doi.org/10.1073/pnas.2319175121). *Proceedings of the National Academy of Sciences*, 121, e2319175121. [PubMed](https://pubmed.ncbi.nlm.nih.gov/38885385/). The authors compare manufacturing steps with estimates of what makers might achieve without cumulative learning. The inference at roughly 600,000 years ago depends on those estimates.
+- Brooks, A. S., et al. (2018). [Long-distance stone transport and pigment use in the earliest Middle Stone Age](https://doi.org/10.1126/science.aao2646). *Science*, 360, 90–94. [PubMed](https://pubmed.ncbi.nlm.nih.gov/29545508/). In the Olorgesailie basin, some stone came from sources 25–50 km or more away. Distance alone cannot distinguish exchange from travel.
+- Henshilwood, C. S., et al. (2018). [An abstract drawing from the 73,000-year-old levels at Blombos Cave, South Africa](https://doi.org/10.1038/s41586-018-0514-3). *Nature*, 562, 115–118. The crossed ochre lines are evidence of drawing. Their meaning remains uncertain.
+- Dunstone, J., & Caldwell, C. A. (2018). [Cumulative culture and explicit metacognition: a review of theories, evidence and key predictions](https://doi.org/10.1057/s41599-018-0200-y). *Palgrave Communications*, 4, 145. Recognizing what another person has yet to learn might help a teacher choose what to demonstrate. The [future exercise](#review) extends that question to a team trying to identify a gap shared by several agents. This is a proposal for testing.
+
+<a id="computing"></a>
+
+### Who can use the tools that connect us?
+
+- Dartmouth College. [The founding and future of AI](https://ai.dartmouth.edu/founding-and-future-ai). McCarthy, Minsky, Rochester and Shannon used the term in their 1955 proposal. The summer 1956 workshop is a conventional landmark in AI research. Earlier work on machines and intelligence falls outside this particular 70-year window.
+- Smith, T., & Flückiger, F. [Licensing the Web](https://home.cern/science/computing/the-birth-of-the-web/licensing-web). CERN. On 30 April 1993 CERN placed its line-mode client, basic server and common code library in the public domain. Sharing software removed one obstacle to publishing. Compare the remaining barriers in [Kibera](#kibera).
+- Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). [Attention is all you need](https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html). *Advances in Neural Information Processing Systems*, 30. The authors evaluated the Transformer on two translation tasks. The example of two meanings of “bank” illustrates the role of context.
+
+### Reading the clock
+
+The [original interactive diagram](storymap/evolution.js) uses dates from this guide. It imports no third-party artwork or time series. The surrounding buttons give equal space to each example. The gold arc gives **86,400 × years remaining ÷ years in the selected span** seconds, measured clockwise to the end of 2026. A dot locates the selected moment even when the arc is too short to see.
+
+| Start of day | Years represented | 1956 to 2026 on this clock |
+| --- | ---: | ---: |
+| Lomekwi 3 | 3,300,000 | 1.83 seconds |
+| [Grain account](#grain), c. 3100 BCE | 5,125 | 19 minutes 40 seconds |
+| Dartmouth workshop, 1956 | 70 | 24 hours |
+
+The dates represent whole-year differences. There is no year zero between 1 BCE and 1 CE, so 3100 + 2026 − 1 gives 5,125. We use the older end of the ranges for Olorgesailie, the grain account and the [khipu](#khipu). Rounded archaeological ages illustrate the scale of time. The precision of the clock reflects the arithmetic alone.
+
+The other dates refer to a [printed work](#print), [Snow’s published map](#soho), [Galton’s article](#crowd), [a shared screen](#demo), [resident mapping](#kibera), [team research](#teams), [AI-assisted stories](#stories), [a developer study](#code) and [the Prithvi orbital test](#orbit). Each is one example of a practice that may coexist with much older ones. The future scenario has no date on the clock.
 
 <a id="comparisons"></a>
 
@@ -510,6 +545,7 @@ These resources carry the [CC0 1.0 dedication](https://creativecommons.org/publi
 | [Land outlines](storymap/land.js) | Made with [Natural Earth, Land, 1:110m](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), led by [Nathaniel Vaughn Kelso and Tom Patterson with contributing cartographers](https://www.naturalearthdata.com/about/). [Public domain](https://www.naturalearthdata.com/about/terms-of-use/). We took the exterior rings from the [Geography of Knowledge and Power copy](https://github.com/jltobias/JupyterLite-Geography-of-Knowledge-and-Power-Age-of-AI/blob/029cabbfbf2afbbd3de0ae78aab1dec5ed811f8b/assets/ne_110m_land.geojson) and checked all 5,091 coordinate pairs in 127 rings against [Natural Earth’s versioned GeoJSON](https://github.com/nvkelso/natural-earth-vector/blob/693f11422f4e08d2da4566b854dda53eb7c39fb3/geojson/ne_110m_land.geojson). We omitted interior rings and metadata and used equirectangular and orthographic projections. Small islands and inland waters can disappear. |
 | [Stop coordinates and dates](storymap/tour.js) | Project-selected approximate locations in decimal degrees. Each date and place is tied to the object, event or study in the corresponding [stop entry](#chapters). No gazetteer, geocoding service or third-party map tile is used. Object locations are schematic. MIT, Exeter and Adelaide represent research connections. The global coding study has no pin. Repeated stops can share a marker. No measured route or boundary is implied. |
 | [Percentile visualization](storymap/atlas.js) | Numeric facts transcribed from [Galton (1907)](#crowd), in pounds. Dots indicate selected percentiles of estimates and the dashed line indicates the known result. Chapter 06 reuses the target weight only. No scan or chart artwork was copied. |
+| [Deep time clock](storymap/evolution.html) | Original interactive diagram. The [chronology and calculations](#origins) use selected dates from the cited studies and collection records. Each example links to its evidence and to a related chapter. |
 | [Meeting and park charts](book/09-teams.ipynb) | Invented speakers, durations and proposal counts. The [Spanish COP25 paper and data deposit](#cop25) are reading links only. |
 | [Kenyan pilot totals](#climate) | UNDP Accelerator Labs, *Mapping water sources in Kenya*. The README cites four reported counts for comparison with stops 08 and 13. No survey data or geographic records are distributed. |
 | [Chapter experiments](book/intro.md) and [3D map](storymap/relief.html) | Exercise inputs are invented except for the historical target weight in chapter 06. The 7 × 7 grid has heights in arbitrary units. A square is wet when its height is strictly below the selected level. The starting case has 17 wet squares out of 49. No satellite product, elevation survey, local resident report or AI service feeds the simulation. |

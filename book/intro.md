@@ -8,6 +8,8 @@ Imagine three messengers arrive with the same warning. One saw the river rise. O
 
 ## Choose a route
 
+Start with <a href="../storymap/evolution.html">Deep time</a>. Fit the history of stone toolmaking into a day. How much time is left when people start keeping grain accounts? When the Dartmouth AI workshop begins? Change the length of the day, then follow a question into one of the chapters.
+
 - **Follow a record.** Begin with [grain in a storehouse](01-grain.ipynb). Compare the information that survives in [printed copies](02-print.ipynb) and [knotted cords](03-khipu.ipynb).
 - **Question a map.** Start with [a walk through Soho](04-soho.ipynb), then visit [a neighborhood mapped by its residents](08-kibera.ipynb). Ask whose knowledge could change the map.
 - **Test an AI claim.** Start with [a crowd at a livestock show](06-crowd.ipynb). Then ask [a team of people and software agents](13-review.ipynb) to trace a forecast back to the evidence.

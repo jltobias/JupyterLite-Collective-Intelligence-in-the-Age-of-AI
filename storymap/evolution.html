@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep time · Collective Intelligence in the Age of AI</title>
+  <link rel="stylesheet" href="evolution.css">
+  <script defer src="evolution.js"></script>
+</head>
+<body>
+  <header>
+    <nav><a href="index.html">← StoryMap</a><span>Collective Intelligence <em>in the Age of AI</em></span>
+      <a id="method" href="../REFERENCES.md#origins">Sources &amp; method</a>
+    </nav>
+  </header>
+  <main>
+    <h1>How long have we learned together?</h1>
+    <p class="intro">Fit 3.3 million years of toolmaking into one day. The 1956 meeting on artificial intelligence begins in the last two seconds. Change the scale to see what fits inside them.</p>
+    <noscript>This clock uses JavaScript. <a href="../REFERENCES.md#origins">Read the history and calculations.</a></noscript>
+    <div id="scales" class="choices" role="group" aria-label="Choose the length of a day">
+      <button data-scale="deep">Stone tools<b>3.3 million years</b></button>
+      <button data-scale="records">Grain accounts<b>5,125 years</b></button>
+      <button data-scale="ai">AI research<b>70 years</b></button>
+    </div>
+    <div class="stage" aria-live="polite" aria-atomic="true">
+      <div class="clock">
+        <svg viewBox="-160 -160 320 320" aria-hidden="true">
+          <circle r="142" class="rim"/>
+          <circle r="106" class="rim"/>
+          <g id="ticks"></g>
+          <g transform="rotate(-90)">
+            <circle r="119" class="track"/>
+            <circle r="119" id="duration" pathLength="86400"/>
+            <circle r="6" id="marker" cx="119" cy="0"/>
+          </g>
+          <text y="-146">24</text><text y="4" x="150">06</text>
+          <text y="154">12</text><text y="4" x="-150">18</text>
+        </svg>
+        <div class="readout">
+          <span id="origin"></span>
+          <strong id="time"></strong>
+          <span id="end">to 2026</span>
+        </div>
+      </div>
+      <div class="title">
+        <p id="date"></p>
+        <h2 id="headline"></h2>
+      </div>
+      <div class="copy">
+        <p id="story"></p>
+        <p id="think"></p>
+        <div class="links"><a id="visit"></a><a id="source">Evidence</a></div>
+      </div>
+    </div>
+    <div id="events" class="choices" role="group" aria-label="Choose a moment on this clock"></div>
+    <div class="notes">
+      <p id="measure"></p>
+      <p>Each day ends in 2026. Early dates are approximate. The clock measures elapsed time, not intelligence. People still learn by watching a hand, listening to a story and walking the land.</p>
+    </div>
+    <aside>
+      <h2>Who checks the next map?</h2>
+      <p>Imagine a flood forecast copied by a mapping agent and a writing agent. A neighbor reports a dry street. Can the team trace both agents back to one forecast, recognize what it still needs to learn and send someone to check? That would be a form of <strong>collective metacognition</strong>.</p>
+      <a href="index.html#stop=review">Try the future scenario →</a>
+    </aside>
+  </main>
+</body>
+</html>

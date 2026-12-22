@@ -74,6 +74,11 @@ def audit():
     sources, stops = tour.split("const stops = ")
     stops = json.loads(stops.strip().removesuffix(";"))
     require(list(archive) == [s["slug"] for s in stops], "Media order must match the StoryMap")
+    clock = (ROOT / "storymap/evolution.js").read_text(encoding="utf-8")
+    moments = re.findall(r"source:'([\w-]+)', stop:'([\w-]+)'", clock)
+    require(moments and len(moments) == clock.count("visit:'"), "Check Deep time source and stop links")
+    for anchor, slug in moments:
+        require(guide.find(id=anchor) and slug in archive, f"Missing Deep time citation or stop: {anchor}, {slug}")
     records = {key: json.loads(values) for key, values in
                re.findall(r"^\s*(\w+):\s*(\[.+\]),?$", sources, re.M)}
     urls = set(re.findall(r'"(https?://[^"]+)"', sources))
@@ -104,7 +109,7 @@ def audit():
     for page in [guide, *(BeautifulSoup(body, "html.parser") for body in html)]:
         for link in page.select("a[href]"):
             href = link["href"]
-            if href.startswith("REFERENCES.md#"):
+            if href.startswith(("REFERENCES.md#", "../REFERENCES.md#")):
                 require(guide.find(id=href.split("#")[1]), f"Missing source guide section: {href}")
             if page is not guide and href.startswith(("https:", "http:")):
                 urls.add(href)
@@ -113,7 +118,7 @@ def audit():
     external = {url for url in urls if not url.startswith(PROJECT_LINKS)}
     missing = external - cited
     require(not missing, f"Add to REFERENCES.md: {sorted(missing)}")
-    print(f"Checked {len(reviewed)} files, {len(stops)} chapters and stops, "
+    print(f"Checked {len(reviewed)} files, {len(stops)} chapters and stops, {len(moments)} clock entries, "
           f"{sum(map(len, archive.values()))} CC0 entries and {len(external)} reading links.")
 
 

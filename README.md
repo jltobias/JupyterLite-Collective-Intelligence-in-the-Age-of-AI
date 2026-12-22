@@ -8,6 +8,12 @@
 
 This atlas follows **collective intelligence**, the ability of people to combine what they know, solve problems and revise decisions together. It begins with a grain account pressed into clay and ends with that fictional flood map. Along the way, you can turn a globe, inspect a nineteenth-century street map, test a crowd’s estimate and change the terrain beneath a forecast.
 
+## How much of human history fits in two seconds?
+
+Open [**Deep time**](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/evolution.html). If the 3.3 million years since the stone tools at Lomekwi took one day, the 70 years from the Dartmouth AI workshop to 2026 would take **1.83 seconds**. Switch to the [grain account](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/evolution.html#records/dartmouth) and then [AI research](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/evolution.html#ai/dartmouth) to stretch those seconds into a day.
+
+Explore 18 moments in how people learn, leave records and check each other’s work. The [evidence and clock calculations](REFERENCES.md#origins) explain why a tool can tell us more about a technique than about who taught it.
+
 ## Explore the CC0 archive
 
 At each stop, switch from the locator to **Archive** to inspect a historical map, a later reconstruction or a regional comparison. Select the image to enlarge it. The **Data** tab links to a collection or dataset alongside the notebook. **Videos** streams a CC0 film on demand, and **Images** opens photographs and objects. [Source records, dates and CC0 declarations](REFERENCES.md#archive) distinguish period material from modern examples.

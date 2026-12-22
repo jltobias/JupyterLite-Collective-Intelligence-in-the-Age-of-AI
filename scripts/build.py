@@ -148,6 +148,9 @@ def build():
     html = html.replace('<html lang="en">', '<html lang="en" data-built="true">', 1)
     html = html.replace("../REFERENCES.md", "../REFERENCES.html").replace("../README.md", "../book/intro.html")
     index.write_text(html, encoding="utf-8")
+    clock = SITE / "storymap" / "evolution.html"
+    clock.write_text(clock.read_text(encoding="utf-8").replace("../REFERENCES.md", "../REFERENCES.html"),
+                     encoding="utf-8")
     (SITE / "index.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8"><title>Collective Intelligence</title>'
         '<meta http-equiv="refresh" content="0; url=storymap/">'
