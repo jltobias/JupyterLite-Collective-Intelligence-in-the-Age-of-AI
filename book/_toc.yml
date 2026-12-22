@@ -1,0 +1,16 @@
+format: jb-book
+root: intro
+chapters:
+  - file: 01-grain
+  - file: 02-print
+  - file: 03-khipu
+  - file: 04-soho
+  - file: 05-waves
+  - file: 06-crowd
+  - file: 07-demo
+  - file: 08-kibera
+  - file: 09-teams
+  - file: 10-stories
+  - file: 11-code
+  - file: 12-orbit
+  - file: 13-review

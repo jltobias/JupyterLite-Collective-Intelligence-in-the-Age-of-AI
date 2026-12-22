@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collective Intelligence in the Age of AI</title>
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="land.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="tour.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+<header>
+  <div class="mast">
+    <h1>Collective Intelligence <em>in the Age of AI</em></h1>
+    <nav><a href="relief.html">3D map</a><a id="guide" href="../REFERENCES.md">Literature review</a></nav>
+  </div>
+  <img class="cover" src="../assets/collective-intelligence.png" alt="A wayfinder and a cartographer look across an open atlas at a globe beneath the stars.">
+</header>
+<main>
+  <noscript>This interactive map requires JavaScript. Read the <a href="../README.md">story guide</a> instead.</noscript>
+  <div id="route" role="navigation" aria-label="Story timeline"></div>
+  <div class="stepper">
+    <button id="prev" type="button">← Back</button>
+    <label><span class="sr">Jump to a stop</span><select id="jump"></select></label>
+    <button id="next" type="button">Next →</button>
+  </div>
+  <div class="spread">
+    <article>
+      <div aria-live="polite" aria-atomic="true">
+        <strong id="date"></strong>
+        <h2 id="title"></h2>
+        <p id="story"></p>
+        <p id="question"></p>
+      </div>
+      <nav id="study"></nav>
+    </article>
+    <section aria-label="Explore this stop">
+      <figure>
+        <div class="place"><b id="place"></b>
+          <div class="switch"><button id="flat">2D map</button><button id="round">Globe</button></div>
+        </div>
+        <canvas width="760" height="380" id="map">Use the timeline or stop menu to select a place.</canvas>
+        <figcaption id="hint"></figcaption>
+      </figure>
+      <div id="tabs" role="tablist" aria-label="Sources and activities"></div>
+      <div id="detail" role="tabpanel" tabindex="0"></div>
+    </section>
+  </div>
+</main>
+<footer>Made with <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/">Natural Earth</a> · Approximate locations · Timeline spaced by chapter · <a id="credits" href="../REFERENCES.md#credits">Data and art credits</a></footer>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When is a square wet? · Collective Intelligence in the Age of AI</title>
+<style>
+  * { box-sizing: border-box }
+  body { background: #faf7ed; color: #092d3b; font: 1rem/1.55 system-ui, sans-serif; margin: 0 }
+  main { width: min(1050px, 92%); margin: auto; padding: 1.5rem 0 3rem }
+  a, summary { color: #00665c; font-weight: 650; text-underline-offset: .25em }
+  nav, label, .counts, figcaption { display: flex; justify-content: space-between; align-items: center; gap: .6rem }
+  nav { border-bottom: 1px solid #bbc9bd; padding-bottom: 1rem; flex-wrap: wrap }
+  small { font: bold .75rem system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em }
+  h1, h2 { font: normal clamp(2.3rem, 6vw, 4rem)/1.1 Georgia, serif; margin: .6em 0 .2em }
+  h2 { font-size: 1.6rem; margin-top: 0 }
+  p { max-width: 78ch; margin: .7rem 0 }
+  section { margin: 1.4rem 0; display: grid; grid-template-columns: 1.5fr 1fr; border: 1px solid #bbc9bd }
+  figure { margin: 0; padding: 1.2rem; background: #092d3b; color: #faf7ed; display: grid; align-content: center }
+  figcaption { flex-wrap: wrap; color: #ffc25e }
+  svg { display: block; width: 100%; margin: auto; font: 600 15px system-ui, sans-serif }
+  .controls { padding: clamp(1rem, 3vw, 2rem); align-self: center }
+  output, .counts { font-variant-numeric: tabular-nums }
+  output { font-size: 1.4rem; color: #00665c }
+  label, .counts { font-weight: 650 }
+  input { width: 100%; accent-color: #00665c; cursor: pointer; height: 2rem; margin: 0 0 .5rem }
+  .counts span::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .4em; background: #67c8f7 }
+  .counts span + span::before { background: #90bea0 }
+  button { font: inherit; color: #00665c; border: 1px solid; padding: .4em 1em; background: transparent; cursor: pointer }
+  button:hover { background: #00665c; color: white }
+  :focus-visible { outline: 3px solid #00665c; outline-offset: 4px }
+  summary { cursor: pointer }
+  table { border-collapse: collapse; width: min(100%, 32rem); margin-top: 1rem; text-align: center }
+  td, th { padding: .25em; border: 1px solid #faf7ed }
+  td { background: #d5e7d4 }
+  .wet { background: #ace4ff }
+  .target { box-shadow: inset 0 0 0 3px #b96b00; font-weight: bold }
+  @media (max-width: 780px) { section { grid-template-columns: 1fr } figure { padding: 1rem } svg { max-width: 32rem } }
+</style>
+<main>
+  <nav><a href="index.html#stop=review">← Back to the storymap</a><small>13 · Nairobi scenario</small></nav>
+  <h1>When is a square wet?</h1>
+  <p>Two agents predict a flood in square D4. Both use simulation A. A local reviewer expects dry ground.
+    Change the water level, then adjust the ground at D4. Which change affects the rest of the map?</p>
+  <section aria-label="Interactive terrain experiment">
+    <figure>
+      <figcaption><small>Simulation A</small><small>Fictional terrain · 7 × 7</small></figcaption>
+      <svg viewBox="0 0 600 440" role="img" aria-labelledby="relief-title relief-desc">
+        <title id="relief-title">An isometric view of a valley with square D4 outlined in gold</title>
+        <desc id="relief-desc"></desc>
+        <g id="terrain" stroke-linejoin="round"></g>
+      </svg>
+      <div class="counts"><span id="wet"></span><span id="dry"></span></div>
+    </figure>
+    <div class="controls">
+      <h2>Test the forecast</h2>
+      <label for="water">Water level <output for="water" id="water-value"></output></label>
+      <input id="water" type="range" min="0" max="9" value="4">
+      <label for="ground">Ground at D4 <output for="ground" id="ground-value"></output></label>
+      <input id="ground" type="range" min="1" max="8" value="3">
+      <p>A square is wet when water rises <strong>above</strong> its ground. Equal levels count as dry. Both sliders use the same arbitrary units.</p>
+      <p role="status" id="result"></p>
+      <button id="reset" type="button">Reset levels</button>
+    </div>
+  </section>
+  <h2>How many sources agree?</h2>
+  <p>The mapper and summarizer both repeat the label from D4. Even if both say “wet,” their reports come from one source.
+    Before publishing, what independent observation would you ask residents for?</p>
+  <p>This classroom exercise uses invented heights. It represents no actual Nairobi terrain. Water can reach every square
+    regardless of barriers. The rule ignores flow, drainage and time. It runs no AI and provides no flood guidance.</p>
+  <details>
+    <summary>Inspect the grid and reproduce the count</summary>
+    <p>Reset to water level 4 and ground height 3 at D4. Count the heights below 4 in each row, then add those counts.
+      Raise D4 to 4 and repeat. The table follows the sliders. W means wet and D means dry.</p>
+    <table>
+      <caption>Ground height and current label</caption>
+      <thead><tr><td></td><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+      <tbody id="grid"></tbody>
+    </table>
+  </details>
+</main>
+<script>
+  const get = id => document.getElementById(id);
+  const water = get('water'), ground = get('ground');
+  const greens = ['#63a284', '#71ae89', '#85b990', '#9bc496', '#afce9f', '#bfd6a9', '#d0dfb1', '#e1e6bd'];
+  // Original classroom grid, rows 1–7 and columns A–G. Only D4 changes.
+  const heights = [
+    [7, 6, 5, 4, 2, 5, 7],
+    [8, 7, 5, 2, 1, 4, 6],
+    [7, 5, 4, 1, 3, 5, 6],
+    [5, 4, 2, 3, 2, 6, 7],
+    [6, 3, 1, 2, 2, 5, 6],
+    [5, 2, 1, 3, 5, 6, 8],
+    [4, 1, 2, 4, 5, 7, 8]
+  ];
+  function render() {
+    const level = Number(water.value), d4 = Number(ground.value);
+    heights[3][3] = d4;
+    let wet = 0, svg = '', rows = '';
+    function label(x, y, text, color = '#faf7ed') {
+      svg += `<text x="${x}" y="${y}" text-anchor="middle" fill="${color}">${text}</text>`;
+    }
+    // Draw the nearest two walls of each prism. Later rows and columns occlude earlier ones.
+    heights.forEach((row, r) => {
+      rows += `<tr><th scope="row">${r + 1}</th>`;
+      row.forEach((z, c) => {
+        const active = r === 3 && c === 3, flooded = z < level;
+        if (flooded) wet++;
+        rows += `<td class="${flooded ? 'wet' : ''} ${active ? 'target' : ''}">${z} ${flooded ? 'W' : 'D'}</td>`;
+        const x = 300 + 36 * (c - r), y = 128 + 21 * (c + r);
+        const top = -10 * Math.max(level, z);
+        svg += `<g transform="translate(${x},${y})" stroke="#092d3b" stroke-width=".8">`;
+        function walls(base, cap, left, right) {
+          svg += `<path fill="${left}" d="M-36 ${base} l36 21 V${cap + 21} l-36 -21 Z"/>
+                  <path fill="${right}" d="M36 ${base} l-36 21 V${cap + 21} l36 -21 Z"/>`;
+        }
+        walls(0, -10 * z, '#457e70', '#215855');
+        if (flooded) walls(-10 * z, top, '#2786ac', '#166389');
+        const fill = flooded ? '#67c8f7' : greens[z - 1];
+        svg += `<path d="M0 ${top - 21} l36 21 -36 21 -36 -21 Z" fill="${fill}"/>`;
+        if (active) {
+          svg += `<path d="M0 ${top - 18} l31 18 -31 18 -31 -18 Z" fill="none" stroke="#ffc25e" stroke-width="4"/>`;
+          label(0, top + 5, 'D4', '#092d3b');
+        } else if (flooded) {
+          svg += `<path d="M-12 ${top} q6 -4 12 0 t12 0" stroke="white" stroke-width="1.6" fill="none"/>`;
+        }
+        svg += '</g>';
+      });
+      rows += '</tr>';
+      label(55 + 36 * r, 286 + 21 * r, 'ABCDEFG'[r]);
+      label(545 - 36 * r, 286 + 21 * r, r + 1);
+    });
+    get('terrain').innerHTML = svg;
+    get('grid').innerHTML = rows;
+    get('water-value').value = level;
+    get('ground-value').value = d4;
+    get('wet').textContent = wet + ' wet';
+    get('dry').textContent = (49 - wet) + ' dry';
+    const result = `Both agents now predict ${level > d4 ? 'wet' : 'dry'} at D4. ${wet} of 49 squares are wet.`;
+    get('result').textContent = result;
+    get('relief-desc').textContent = result + ' The table below lists all heights and labels.';
+  }
+  water.oninput = ground.oninput = render;
+  get('reset').onclick = () => {
+    water.value = water.defaultValue;
+    ground.value = ground.defaultValue;
+    render();
+  };
+  render();
+</script>
+</html>

@@ -1,0 +1,20 @@
+title: Collective Intelligence in the Age of AI
+author: Collective Intelligence in the Age of AI project
+copyright: "2026"
+execute:
+  execute_notebooks: force
+  timeout: 90
+  allow_errors: false
+  raise_on_error: true
+html:
+  extra_footer: |
+    <a href="../storymap/index.html">Storymap</a> ·
+    <a href="../lite/lab/index.html">Python lab</a> ·
+    <a href="../REFERENCES.html">References</a>
+sphinx:
+  config:
+    # Run interactive work in JupyterLite, leaving Thebe out of the static reader.
+    extensions: [myst_nb, jupyter_book, sphinx_external_toc, sphinx_copybutton, sphinx_togglebutton, sphinx_design, sphinx_book_theme, sphinx_comments, sphinx.ext.intersphinx]
+    html_context:
+      default_mode: auto
+    html_show_sourcelink: false
