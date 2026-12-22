@@ -377,7 +377,7 @@ Ask students to hand another team a map and a short decision record. Can the new
 
 ## CC0 maps, data, films and images
 
-Use **Archive** in the Maps tab to compare a period map or reconstruction with the current locator. Dates here distinguish the place or event from the date of a print, photograph or later reconstruction. In particular, a modern reconstruction can reflect its maker’s assumptions.
+The **Maps** tab opens the archive map in the main frame. Select **2D map** or **Globe** to compare its location. Dates here distinguish the place or event from the date of a print, photograph or later reconstruction. In particular, a modern reconstruction can reflect its maker’s assumptions.
 
 These resources carry the [CC0 1.0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). Follow **Rights** for the source declaration. Local previews are unmodified copies of the supplied renditions. A film preview is a still supplied by Wikimedia Commons. Videos stream on request and datasets open at their hosts. The dedication covers the identified work or data, not everything on the linked page. For Wikidata use only the structured statements. Other publications, software and the existing Natural Earth basemap retain their own terms.
 

@@ -16,7 +16,7 @@ Explore 18 moments in how people learn, leave records and check each other’s w
 
 ## Explore the CC0 archive
 
-At each stop, switch from the locator to **Archive** to inspect a historical map, a later reconstruction or a regional comparison. Select the image to enlarge it. The **Data** tab links to a collection or dataset alongside the notebook. **Videos** streams a CC0 film on demand, and **Images** opens photographs and objects. [Source records, dates and CC0 declarations](REFERENCES.md#archive) distinguish period material from modern examples.
+Each stop opens with its archive map in the central frame. Select the map to enlarge it. Where two maps are available, **Next map** switches between them in the same frame. Choose **2D map** or **Globe** to locate the stop, then **Archive** or **Maps** to return to its map. The **Data** tab links to a collection or dataset alongside the notebook. **Videos** streams a CC0 film on demand, and **Images** opens photographs and objects. [Source records, dates and CC0 declarations](REFERENCES.md#archive) distinguish period material from modern examples.
 
 Try [tracing the 1659 map of Peru](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=khipu&view=archive), [watching wave fronts in the North Sea](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=waves&tab=Videos) or [comparing two views of Nairobi](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=review&tab=Images). The wave video is a comparison for the Marshall Islands chapter. The Nairobi images provide context for the fictional forecast.
 

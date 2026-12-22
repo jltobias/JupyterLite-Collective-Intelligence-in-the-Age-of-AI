@@ -112,15 +112,11 @@ function showArchive(stop, panel) {
   }
   if (media) display(0);
   if (tab === 'Maps' && !media) {
-    const entry = document.createElement('div'), open = document.createElement('button');
-    const thumb = new Image();
-    entry.className = 'archive-entry';
-    thumb.src = '../assets/' + entries[0].file;
-    thumb.alt = '';
-    open.textContent = entries[0].title;
-    open.onclick = () => navigate(current, 'archive', 'Maps');
-    entry.append(thumb, open);
-    panel.prepend(entry);
+    const open = document.createElement('button');
+    open.className = 'archive-entry';
+    open.textContent = 'Show in map frame · ' + entries[0].title;
+    open.onclick = () => selectTab('Maps');
+    panel.prepend(open);
   }
   if (tab === 'Maps' && ['review','orbit'].includes(stop.slug)) {
     panel.insertAdjacentHTML('beforeend', '<p>' + link('Explore the fictional 3D flood map', 'relief.html') + '</p>');

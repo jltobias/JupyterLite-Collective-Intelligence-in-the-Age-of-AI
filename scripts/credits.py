@@ -16,7 +16,7 @@ def catalog():
 
 def index(records):
     parts = [START, '<a id="archive"></a>', '## CC0 maps, data, films and images',
-             'Use **Archive** in the Maps tab to compare a period map or reconstruction with the current locator. '
+             'The **Maps** tab opens the archive map in the main frame. Select **2D map** or **Globe** to compare its location. '
              'Dates here distinguish the place or event from the date of a print, photograph or later reconstruction. '
              'In particular, a modern reconstruction can reflect its maker’s assumptions.',
              'These resources carry the [CC0 1.0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). '

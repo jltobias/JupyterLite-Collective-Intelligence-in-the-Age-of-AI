@@ -31,20 +31,24 @@ stops.forEach((stop, i) => {
   byId('jump').add(new Option(number(i) + ' · ' + stop.date + ' · ' + stop.short, i));
 });
 
+function selectTab(name) {
+  navigate(current, name === 'Maps' ? 'archive' : view, name);
+}
+
 tabs.forEach((name, i) => {
   const button = document.createElement('button');
   button.id = 'tab-' + name;
   button.setAttribute('role', 'tab');
   button.setAttribute('aria-controls', 'detail');
   button.textContent = name;
-  button.onclick = () => navigate(current, view, name);
+  button.onclick = () => selectTab(name);
   button.onkeydown = event => {
     const dest = {ArrowLeft:(i + tabs.length - 1) % tabs.length, ArrowRight:(i + 1) % tabs.length,
       Home:0, End:tabs.length - 1}[event.key];
     if (dest === undefined) return;
     event.preventDefault();
     byId('tab-' + tabs[dest]).focus();
-    navigate(current, view, tabs[dest]);
+    selectTab(tabs[dest]);
   };
   byId('tabs').append(button);
 });
@@ -81,7 +85,7 @@ function showResources(stop, file) {
     button.tabIndex = selected ? 0 : -1;
     button.setAttribute('aria-selected', selected);
   }
-  if (tab === 'Maps') {
+  if (tab === 'Maps' && view !== 'archive') {
     const note = stop.lat == null ? 'This distributed study has no single map pin.' :
       'Approximate locator · ' + stop.lat + '° latitude, ' + stop.lon + '° longitude. Small islands can disappear at this scale.';
     panel.innerHTML = '<p>' + note + '</p>' + read;
@@ -106,7 +110,8 @@ function locate() {
 function render() {
   const params = new URLSearchParams(location.hash.slice(1));
   const i = Math.max(0, stops.findIndex(s => s.slug === params.get('stop')));
-  const mode = ['globe', 'archive'].includes(params.get('view')) ? params.get('view') : 'map';
+  // Open the stop's own map in the main frame. Honor saved locator and globe views.
+  const mode = ['map', 'globe'].includes(params.get('view')) ? params.get('view') : 'archive';
   const redraw = i !== current || mode !== view || byId('map').hidden;
   current = i;
   view = mode;
