@@ -15,6 +15,13 @@ ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "_build"
 SITE = WORK / "site"
 REPO = "https://github.com/jltobias/JupyterLite-Collective-Intelligence-in-the-Age-of-AI"
+SOFTWARE = {
+    "Build tools": "THIRD_PARTY_NOTICES.txt",
+    "JupyterLite": "lite/build/third-party-licenses.json",
+    "Python kernel extension": "lite/extensions/@jupyterlite/pyodide-kernel-extension/static/third-party-licenses.json",
+    "Bootstrap": "book/_static/scripts/bootstrap.js.LICENSE.txt",
+    "Font Awesome": "book/_static/scripts/fontawesome.js.LICENSE.txt",
+}
 
 
 def notices():
@@ -45,12 +52,18 @@ def references():
             heading["id"] = re.sub(r"[^\w -]", "", heading.get_text().lower()).replace(" ", "-")
     for link in body.find_all("a", href=True):
         href = link["href"].removeprefix("./")
-        if href.startswith("README.md"):
+        if href.startswith(("README.md", "assets/SPLASH_PROMPT.md", "scripts/", "requirements.txt")):
             link["href"] = f"{REPO}/blob/main/{href}"
         elif href.startswith("REFERENCES.md"):
             link["href"] = href.replace("REFERENCES.md", "REFERENCES.html", 1)
         elif href.startswith("book/"):
             link["href"] = href.replace(".ipynb", ".html").replace("intro.md", "intro.html")
+    notices_nav = body.new_tag("nav", attrs={"aria-label": "Bundled software notices"})
+    for label, path in SOFTWARE.items():
+        link = body.new_tag("a", href=path)
+        link.string = label
+        notices_nav.append(link)
+    body.find(id="software").find_next("h3").insert_after(notices_nav)
     html = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -67,7 +80,7 @@ th,td{padding:.6rem;vertical-align:top;text-align:left;border:1px solid #b8c8c2}
 summary{cursor:pointer;font-weight:bold}pre{overflow:auto}
 </style></head><body>
 <nav><a href="storymap/index.html">Storymap</a><a href="book/intro.html">Book</a>
-<a href="lite/lab/index.html">Python lab</a><a href="THIRD_PARTY_NOTICES.txt">Software licenses</a></nav>
+<a href="lite/lab/index.html">Python lab</a><a href="#software">Software licenses</a></nav>
 """
     (SITE / "REFERENCES.html").write_text(f"{html}<main>{body}</main></body></html>", encoding="utf-8")
     return {tag["id"] for tag in body.find_all(id=True)}
@@ -146,6 +159,9 @@ def build():
     with TemporaryDirectory(dir=WORK) as temp:
         book(Path(temp), notebooks, anchors)
         lab(Path(temp), notebooks)
+    for path in SOFTWARE.values():
+        if not (SITE / path).is_file():
+            raise RuntimeError(f"Missing published license notice {path}")
     print(f"Ready to serve {SITE}")
 
 

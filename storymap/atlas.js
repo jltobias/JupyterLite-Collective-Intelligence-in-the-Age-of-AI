@@ -47,7 +47,7 @@ tabs.forEach((name, i) => {
   byId('tabs').append(button);
 });
 
-// Galton (1907), distribution table, every fifth percentile. Pounds of dressed weight.
+// F. Galton, Vox Populi (1907), p. 450, doi:10.1038/075450a0. Every fifth percentile, pounds.
 function plotGuesses(panel) {
   const weights = [1074,1109,1126,1148,1162,1174,1181,1188,1197,1207,1214,1219,1225,1230,1236,1243,1254,1267,1293];
   const y = value => 10 + (1300 - value) * .55;
@@ -89,22 +89,23 @@ function showResources(stop, file) {
     if (built) panel.querySelector('a').href = '../lite/files/' + file + '.ipynb';
     if (stop.slug === 'crowd') plotGuesses(panel);
     if (stop.slug === 'teams') {
-      panel.innerHTML += '<p><b>COP25 · Spain, 2019</b></p><p>When did students copy one another’s proposals most often relative to original proposals? Compare seven rounds in the notebook, then inspect the network in figure 3.</p><p>' + source('students') + ' · ' + source('cop25') + '</p>';
+      panel.innerHTML += '<p><b>Research comparison · Spain, 2019</b></p><p>Compare the fictional park exercise with the student network in figure 3 of the COP25 study. The paper and dataset are external links only.</p><p>' + source('students') + ' · ' + source('cop25') + '</p>';
     }
     if (stop.slug === 'kibera') panel.innerHTML += '<p>' + source('itu') + '</p>';
     if (stop.slug === 'review' || stop.slug === 'kibera') {
       panel.innerHTML += '<p><b>Field comparison · Tana River County</b></p>' +
-        '<p>In a separate Kenyan pilot, 43 community scouts mapped 1,243 water sources and 684 social amenities in 15 wards. What would you need to estimate the share they missed?</p>' +
+        '<p>UNDP reports a survey of 15 wards by 43 scouts. They recorded 1,243 water sources and 684 social amenities. What would you need to estimate the share they missed?</p>' +
         '<p>' + source('water') + ' · ' + link('Report and data notes', references + '#climate') + '</p>';
     }
     if (stop.slug === 'review' || stop.slug === 'orbit') panel.innerHTML += '<p>' + relief + '</p>';
   } else if (tab === 'Videos') {
-    panel.innerHTML = '<p>' + source(stop.video) + '</p>Watch on the publisher’s site. ' + read;
+    panel.innerHTML = '<p>' + source(stop.video) + '</p>Watch at the source. The host’s terms apply. ' + read;
     if (stop.slug === 'demo') panel.innerHTML += '<p>Pair with ' + source('ted') + '.</p>';
   } else if (tab === 'Images') {
     const local = {grain:'Impressed circles and incised signs on a clay tablet',print:'The folded Japanese woodblock book open across several pages'}[stop.slug];
     panel.innerHTML = (local ? '<img alt="' + local + '" src="../assets/' + stop.slug + '.jpg">' : '') +
-      '<p>' + source(stop.image) + '</p><p>' + stop.caption + '</p>' + read;
+      '<p>' + source(stop.image) + '</p><p>' + stop.caption + '</p>' +
+      (local ? 'Photo courtesy of The Metropolitan Museum of Art, CC0. ' : 'View at the source. The host’s terms apply. ') + read;
   } else {
     panel.innerHTML = '<ul>' + stop.refs.map(k => '<li>' + source(k) + '</li>').join('') + '</ul>' + read;
   }

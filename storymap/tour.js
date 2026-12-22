@@ -1,7 +1,7 @@
 // Each key joins a stop to its chapter, lab notebook and entry in REFERENCES.md.
 // Locations are editorial orientation points. Source notes are in REFERENCES.md.
 const sources = {
-  hubs: ["Skaržauskienė & Mačiulienė · Citizen science hubs (PDF)","https://gs.elaba.lt/object/elaba:163236295/163236295.pdf"],
+  hubs: ["Skaržauskienė & Mačiulienė · Citizen science hubs","https://doi.org/10.1007/978-3-031-27199-1_43"],
   education: ["Casebourne & Wegerif · AI and education for collective intelligence, UNESCO","https://www.unesco.org/en/articles/ai-and-education-collective-intelligence-futures-perspective"],
   memory: ["Woolley & Gupta · Collective memory, attention and reasoning","https://doi.org/10.1177/17456916231191534"],
   governance: ["Borda & Greshake Tzovaras · AI and collective data governance","https://hdsr.mitpress.mit.edu/pub/3lifzyl3/release/2"],
@@ -22,7 +22,7 @@ const sources = {
   johnson: ["Steven Johnson · Where Good Ideas Come From","https://www.penguinrandomhouse.com/books/299687/where-good-ideas-come-from-by-steven-johnson/"],
   ted: ["Steven Johnson · Where good ideas come from, TED","https://www.ted.com/talks/steven_johnson_where_good_ideas_come_from"],
   goodreads: ["Goodreads · Reader discussion","https://www.goodreads.com/en/book/show/8034188-where-good-ideas-come-from"],
-  self: ["Ralph Waldo Emerson · Self-Reliance (1841)","https://emersoncentral.com/ebook/Self-Reliance.pdf"],
+  self: ["Ralph Waldo Emerson · Self-Reliance (1841)","https://www.gutenberg.org/ebooks/2944"],
   selfWiki: ["Wikipedia · Self-Reliance","https://en.wikipedia.org/wiki/Self-Reliance"],
   individual: ["Brandtzaeg, Skjuve & Følstad · AI Individualism","https://cacm.acm.org/opinion/ai-individualism-what-are-social-relationships-in-the-age-of-artificial-intelligence/"],
   living: ["The Living Library · AI-enhanced collective intelligence","https://thelivinglib.org/ai-enhanced-collective-intelligence/"],
@@ -38,7 +38,7 @@ const sources = {
   keys: ["Hadi · Typewriter of Gion Deplazes, 2022 · CC0","https://commons.wikimedia.org/wiki/File:Typewriter_of_Gion_Deplazes.jpg"],
   hack: ["Sebastiaan ter Burg · Wikimedia Hackathon, 2013 · CC BY 2.0","https://commons.wikimedia.org/wiki/File:Wikimedia_Hackathon_2013_-_Flickr_-_Sebastiaan_ter_Burg_(19).jpg"],
   earth: ["ESA · Colourful Queensland, 2019 · CC BY-SA 3.0 IGO","https://commons.wikimedia.org/wiki/File:Colourful_Queensland,_Australia_ESA22055446.jpeg"],
-  clay: ["British Museum · Writing cuneiform","https://smarthistory.org/writing-cuneiform/"],
+  clay: ["British Museum and Getty Museum · Writing cuneiform","https://smarthistory.org/writing-cuneiform/"],
   ink: ["MoMA · Printmaking, an introduction","https://smarthistory.org/introduction-to-printmaking/"],
   knots: ["British Museum · Inca Khipu, Curator’s Corner","https://www.youtube.com/watch?v=HrfKOQKyffE"],
   london: ["Wellcome Collection · Mike Jay on John Snow","https://www.youtube.com/watch?v=Pq32LB8j2K8"],
@@ -69,7 +69,6 @@ const sources = {
   nasa: ["NASA · Testing Prithvi in orbit","https://science.nasa.gov/science-research/ai-foundation-model-in-orbit/"],
   prithvi: ["Szwarcman et al. · Prithvi-EO-2.0","https://arxiv.org/abs/2412.02732"],
   future: ["Jack Dangermond for Esri · Forbes","https://www.forbes.com/sites/esri/2026/10/06/creating-collective-intelligence-for-a-sustainable-future/"],
-  reuters: ["Reuters Plus · Esri link, access unverified","https://plus.reuters.com/esri-its-time-for-collective-intelligence/p/1"],
   model: ["Ha & Schmidhuber · World Models","https://arxiv.org/abs/1803.10122"],
   forecast: ["Jeddi et al. · Correlated forecasts","https://doi.org/10.1098/rstb.2024.0456"],
   brook: ["Jacob Taylor · It’s time for collective intelligence","https://www.brookings.edu/articles/its-time-for-collective-intelligence/"],
@@ -260,7 +259,7 @@ const stops = [
     "title": "Who gets the next turn?",
     "story": "Some teams do well at many tasks. Researchers linked this pattern to social sensitivity and how people share speaking turns. Other researchers questioned the statistics. MIT is one research hub, not the location of every group.",
     "question": "Does equal time mean equal influence?",
-    "data": "Compare turn counts and seconds of speech in one fictional meeting. Then compare the three studies.",
+    "data": "Compare speaking turns with airtime in a fictional meeting. Then count ideas and copies in four invented rounds of park planning.",
     "video": "talk",
     "image": "togo",
     "caption": "A mapathon in Togo illustrates teamwork. It is separate from the studies.",
@@ -336,8 +335,7 @@ const stops = [
     "refs": [
       "nasa",
       "prithvi",
-      "future",
-      "reuters"
+      "future"
     ]
   },
   {
