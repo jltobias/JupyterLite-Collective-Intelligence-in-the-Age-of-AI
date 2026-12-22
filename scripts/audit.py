@@ -55,7 +55,8 @@ def audit():
     tour = (ROOT / "storymap/tour.js").read_text(encoding="utf-8")
     sources, stops = tour.split("const stops = ")
     stops = json.loads(stops.strip().removesuffix(";"))
-    keys = set(re.findall(r"^\s*(\w+):\s*\[", sources, re.M))
+    records = {key: json.loads(values) for key, values in
+               re.findall(r"^\s*(\w+):\s*(\[.+\]),?$", sources, re.M)}
     urls = set(re.findall(r'"(https?://[^"]+)"', sources))
     documents = [(ROOT / "README.md").read_text(encoding="utf-8"),
                  (ROOT / "book/intro.md").read_text(encoding="utf-8"),
@@ -65,8 +66,15 @@ def audit():
     for number, (stop, path) in enumerate(zip(stops, notebooks), 1):
         slug = stop["slug"]
         require(path.stem == f"{number:02}-{slug}" and guide.find(id=slug), f"Missing chapter or credit: {slug}")
-        missing = {stop["video"], stop["image"], *stop["refs"]} - keys
+        research = stop["research"]
+        require(research["studies"] and research["finding"] and research["compare"], f"Incomplete research: {slug}")
+        missing = {stop["video"], stop["image"], *stop["refs"], *research["studies"]} - records.keys()
         require(not missing, f"Unknown sources at {slug}: {missing}")
+        section = guide.find(id=f"{slug}-research")
+        require(section, f"Missing study notes for {slug}")
+        studies = {link["href"] for link in section.find_next("ul").select("a[href]")}
+        for key in research["studies"]:
+            require(records[key][1] in studies, f"Missing citation for {key} in {slug} study notes")
         for cell in json.loads(path.read_text(encoding="utf-8"))["cells"]:
             require(not cell.get("attachments") and not cell.get("outputs"), f"Review embedded content: {path}")
             if cell["cell_type"] == "markdown":

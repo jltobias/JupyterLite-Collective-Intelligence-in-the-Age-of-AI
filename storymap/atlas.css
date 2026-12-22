@@ -26,14 +26,21 @@ header nav,footer,figcaption {font-size:.86rem}
 .stepper {border-bottom:1px solid var(--line);padding:.15rem 0 .4rem;font-size:.9rem}
 .stepper label {min-width:0}
 select {max-width:100%;text-overflow:ellipsis}
-.spread {display:grid;grid-template-columns:43fr 57fr;gap:3.5%;padding:clamp(.8rem,2svh,1.5rem) 0}
-article,section {min-width:0}
+.spread {display:grid;grid-template-columns:43fr 57fr;grid-template-rows:auto 1fr;column-gap:3.5%;padding:clamp(.8rem,2svh,1.5rem) 0}
+section {grid-column:2;grid-row:1 / 3}
+article,section,aside {min-width:0}
 #date {color:var(--teal);font-size:.86rem;letter-spacing:.08em;text-transform:uppercase}
 h2 {font-size:clamp(1.65rem,2.75vw,2.4rem);letter-spacing:-.025em;margin:.18em 0 .28em;text-wrap:balance}
 #story {font-size:1rem;line-height:1.5;margin:0}
 #question {border-left:4px solid var(--gold);padding-left:.75rem;font-size:clamp(1.1rem,1.5vw,1.25rem);line-height:1.28;margin:.65em 0;text-wrap:pretty}
 #study {justify-content:start;flex-wrap:wrap;gap:.4rem .9rem;font-weight:600;font-size:.9rem}
 #study a:first-child {padding:.55em .9em;text-decoration:none;border-radius:.28rem}
+#research {border-top:1px solid var(--line);margin-top:1rem;padding-top:.65rem;line-height:1.45;font-size:.92rem}
+#research div {display:flex;flex-wrap:wrap;gap:.15rem .75rem;align-items:baseline}
+#research strong {color:var(--teal);font-size:.76rem;letter-spacing:.075em;text-transform:uppercase}
+#finding {margin:.35em 0}
+#paper,#notes {font-size:.86rem}
+#notes {font-weight:600}
 figure {border-radius:.5rem;margin:0;overflow:hidden}
 .place {font-size:.9rem;padding:.6rem .85rem 0;line-height:1.35}
 .switch {display:flex;white-space:nowrap;border:1px solid #91b8b9;border-radius:6px;font-size:.82rem}
@@ -49,6 +56,7 @@ figcaption {padding:0 .85rem .55rem;color:#cbe1dd;font-size:.8rem}
 #detail p {margin:.55em 0}
 #detail img {display:block;width:100%;max-height:19rem;object-fit:contain;margin:1rem auto;background:#eeeadd}
 #detail li {margin:.4rem 0}
+#detail ul {margin:.45rem 0 .8rem;padding-left:1.2rem}
 #detail input {width:100%;accent-color:var(--teal)}
 #detail output {font-variant-numeric:tabular-nums;font-weight:600}
 footer {border-top:1px solid var(--line);padding:1.25rem 0 2rem}
@@ -71,7 +79,9 @@ footer {border-top:1px solid var(--line);padding:1.25rem 0 2rem}
   select {padding:.5rem .1rem}
 }
 @media(max-width:700px), (max-width:850px) and (max-aspect-ratio:4/5){
-  .spread {grid-template-columns:1fr;gap:.8rem;padding:.7rem 0}
+  .spread {grid-template-columns:1fr;grid-template-rows:auto;gap:.8rem;padding:.7rem 0}
+  section {grid-column:auto;grid-row:auto}
+  #research {margin:0 0 .4rem}
   .cover {height:clamp(3rem,min(20vw,10svh),6.5rem);object-position:center 32%}
   #story {font-size:.97rem;line-height:1.45}
   #question {margin:.55em 0}

@@ -107,7 +107,9 @@ function showResources(stop, file) {
       '<p>' + source(stop.image) + '</p><p>' + stop.caption + '</p>' +
       (local ? 'Photo courtesy of The Metropolitan Museum of Art, CC0. ' : 'View at the source. The host’s terms apply. ') + read;
   } else {
-    panel.innerHTML = '<ul>' + stop.refs.map(k => '<li>' + source(k) + '</li>').join('') + '</ul>' + read;
+    const list = keys => '<ul>' + keys.map(k => '<li>' + source(k) + '</li>').join('') + '</ul>';
+    panel.innerHTML = '<p><strong>Compare the evidence</strong></p><p>' + stop.research.compare + '</p>' +
+      list(stop.research.studies) + '<strong>Sources for this stop</strong>' + list(stop.refs) + read;
   }
 }
 
@@ -125,6 +127,11 @@ function render() {
   tab = tabs.includes(params.get('tab')) ? params.get('tab') : 'Maps';
   const stop = stops[i], file = number(i) + '-' + stop.slug;
   for (const key of ['date','place','title','story','question']) byId(key).textContent = stop[key];
+  const [paper, url] = sources[stop.research.studies[0]];
+  byId('paper').textContent = paper.split(' · ')[0];
+  byId('paper').href = url;
+  byId('finding').textContent = stop.research.finding;
+  byId('notes').href = references + '#' + stop.slug + '-research';
   byId('prev').disabled = i === 0;
   byId('next').disabled = i === stops.length - 1;
   byId('jump').value = i;

@@ -10,6 +10,14 @@ This atlas follows **collective intelligence**, the ability of people to combine
 
 ## Three ways into the story
 
+Each stop pairs its narrative with a **Related research** finding. Open **References** to compare studies or **Study notes and sources** to see the methods and limits. The [expanded review](REFERENCES.md#comparisons) brings together 30 additional papers.
+
+- [Trace a mark on a map](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=soho&tab=References). Does a cluster of deaths still stand out after accounting for how many people live on each street?
+- [Compare two kinds of AI storytelling](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=stories&tab=References). How does the range of ideas change when people and agents pass drafts to neighbors?
+- [Test a flood map in a new region](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=orbit&tab=References). Why did the leading model change when the test moved to Bolivia?
+
+### Try the notebooks
+
 - **Follow a mistake.** Start with [a Japanese woodblock](book/02-print.ipynb), then [give one guess many votes](book/06-crowd.ipynb). Compare a hundred copies of a printed page with a hundred agents reading the same source.
 - **Read a map as a record of its makers.** Compare [a London water pump](book/04-soho.ipynb), [a Marshallese navigator’s reading of swells](book/05-waves.ipynb) and [a community map of Kibera](book/08-kibera.ipynb). Who could correct each map? Whose skill would vanish from a digital copy?
 - **Try programming at the speed of thought.** In [chapter 11](book/11-code.ipynb), a plausible program silently drops reports of zero water depth. Run the tests, repair the program and measure how long it takes to trust the answer. Then [challenge a satellite classification](book/12-orbit.ipynb).
