@@ -1,8 +1,8 @@
 # Collective Intelligence in the Age of AI
 
-![A Pacific wayfinder and a contemporary cartographer face a globe rising from an atlas. A gold line joins stars, a canoe and layers of satellite imagery.](assets/collective-intelligence.png)
+[![A Pacific wayfinder and a contemporary cartographer face a globe rising from an atlas. A gold line joins stars, a canoe and layers of satellite imagery.](assets/collective-intelligence.png)](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/)
 
-**[Explore the StoryMap locally](#run-the-atlas)** · [Read the Jupyter Book introduction](book/intro.md) · [Browse the notebooks](book/) · [Literature review and sources](REFERENCES.md)
+**[Open the interactive StoryMap](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/)** · [Read the Jupyter Book](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/book/intro.html) · [Launch JupyterLite](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/lite/lab/index.html) · [Literature review and sources](REFERENCES.md) · [Run locally](#run-the-atlas)
 
 **Three reports describe one street. How many independent observations do you have?** A neighbor walked there and found it dry. A mapmaker traced flooding from a satellite image. An AI assistant summarized the mapmaker’s work. Three reports carry two observations. A majority vote could count the same mistake twice.
 
@@ -16,23 +16,23 @@ This atlas follows **collective intelligence**, the ability of people to combine
 
 ## One timeline, thirteen experiments
 
-Each stop opens the same numbered **Jupyter Book chapter** and **JupyterLite notebook** in the built atlas. On GitHub, the chapter links below open the notebook source. The evidence links lead to the associated publications, images, videos and rights information.
+Choose a place and time to jump to that stop on the live StoryMap. From there, select **Read chapter** for the worked example or **Run in JupyterLite** to try the experiment in your browser. The first column links to the notebook source on GitHub.
 
 | Chapter and notebook | Place and time | Try it | Evidence |
 | --- | --- | --- | --- |
-| [01 · A grain account](book/01-grain.ipynb) | Probably Uruk, c. 3100–2900 BCE | Reverse a delivery in the ledger. | [Clay tablet](REFERENCES.md#grain) |
-| [02 · The printing block](book/02-print.ipynb) | Japan, 1383 | Count pages, then independent sources. | [Sutra](REFERENCES.md#print) |
-| [03 · Memory in knots](book/03-khipu.ipynb) | Peru, c. 1400–1532 | Reconstruct a pattern from a tally. | [Inka khipu](REFERENCES.md#khipu) |
-| [04 · Walking for water](book/04-soho.ipynb) | Soho, London, 1854–1855 | Close a street and recompute the nearest pump. | [Snow’s map](REFERENCES.md#soho) |
-| [05 · Learning the swells](book/05-waves.ipynb) | Marshall Islands, late 1800s and 2006 | Change the baseline for detecting a wave. | [Chart and GPS tracks](REFERENCES.md#waves) |
-| [06 · The wisdom of a crowd](book/06-crowd.ipynb) | Plymouth, 1907 report | Explore the percentiles, then introduce copying. | [Galton’s table](REFERENCES.md#crowd) |
-| [07 · A shared screen](book/07-demo.ipynb) | San Francisco and Menlo Park, 1968 | Merge edits from two desks. | [Demonstration](REFERENCES.md#demo) |
-| [08 · Residents as mapmakers](book/08-kibera.ipynb) | Nairobi, 2009 | Separate unvisited squares from observed absences. | [Map Kibera](REFERENCES.md#kibera) |
-| [09 · The speaking floor](book/09-teams.ipynb) | Group studies, 2010–2021 | Compare speaking time and trace proposals at COP25. | [Evidence and critique](REFERENCES.md#teams) |
-| [10 · The AI anthology](book/10-stories.ipynb) | Online experiment, 2024 | Measure how much two stories share. | [Creativity study](REFERENCES.md#stories) |
-| [11 · Who checks the code?](book/11-code.ipynb) | Open-source projects, 2025 | Find the difference between zero and missing. | [Coding trials](REFERENCES.md#code) |
-| [12 · GeoAI in orbit](book/12-orbit.ipynb) | Adelaide and Earth orbit, 2026 | Count floods missed at different thresholds. | [Prithvi](REFERENCES.md#orbit) |
-| [13 · The map that can change its mind](book/13-review.ipynb) | An imagined return to Nairobi | Compare votes with sources and change one elevation. | [World models and metacognition](REFERENCES.md#review) |
+| [01 · A grain account](book/01-grain.ipynb) | [Probably Uruk, c. 3100–2900 BCE](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=grain) | Reverse a delivery in the ledger. | [Clay tablet](REFERENCES.md#grain) |
+| [02 · The printing block](book/02-print.ipynb) | [Japan, 1383](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=print) | Count pages, then independent sources. | [Sutra](REFERENCES.md#print) |
+| [03 · Memory in knots](book/03-khipu.ipynb) | [Peru, c. 1400–1532](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=khipu) | Reconstruct a pattern from a tally. | [Inka khipu](REFERENCES.md#khipu) |
+| [04 · Walking for water](book/04-soho.ipynb) | [Soho, London, 1854–1855](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=soho) | Close a street and recompute the nearest pump. | [Snow’s map](REFERENCES.md#soho) |
+| [05 · Learning the swells](book/05-waves.ipynb) | [Marshall Islands, late 1800s and 2006](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=waves) | Change the baseline for detecting a wave. | [Chart and GPS tracks](REFERENCES.md#waves) |
+| [06 · The wisdom of a crowd](book/06-crowd.ipynb) | [Plymouth, 1907 report](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=crowd) | Explore the percentiles, then introduce copying. | [Galton’s table](REFERENCES.md#crowd) |
+| [07 · A shared screen](book/07-demo.ipynb) | [San Francisco and Menlo Park, 1968](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=demo) | Merge edits from two desks. | [Demonstration](REFERENCES.md#demo) |
+| [08 · Residents as mapmakers](book/08-kibera.ipynb) | [Nairobi, 2009](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=kibera) | Separate unvisited squares from observed absences. | [Map Kibera](REFERENCES.md#kibera) |
+| [09 · The speaking floor](book/09-teams.ipynb) | [Group studies, 2010–2021](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=teams) | Compare speaking time and trace proposals at COP25. | [Evidence and critique](REFERENCES.md#teams) |
+| [10 · The AI anthology](book/10-stories.ipynb) | [Online experiment, 2024](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=stories) | Measure how much two stories share. | [Creativity study](REFERENCES.md#stories) |
+| [11 · Who checks the code?](book/11-code.ipynb) | [Open-source projects, 2025](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=code) | Find the difference between zero and missing. | [Coding trials](REFERENCES.md#code) |
+| [12 · GeoAI in orbit](book/12-orbit.ipynb) | [Adelaide and Earth orbit, 2026](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=orbit) | Count floods missed at different thresholds. | [Prithvi](REFERENCES.md#orbit) |
+| [13 · The map that can change its mind](book/13-review.ipynb) | [An imagined return to Nairobi](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=review) | Compare votes with sources and change one elevation. | [World models and metacognition](REFERENCES.md#review) |
 
 Dates mark selected objects, events and publications. People learned from one another before writing, and living knowledge traditions continue alongside new technologies. The stops are equally spaced for reading.
 
@@ -66,7 +66,9 @@ In [their UNESCO essay](https://www.unesco.org/en/articles/ai-and-education-coll
 
 ## Run the atlas
 
-**Quick tour.** After downloading or cloning the repository, open [storymap/index.html](storymap/index.html) in a browser. GitHub previews the source. The local file runs the timeline, 2D map, rotating globe, [3D terrain exercise](storymap/relief.html) and the percentile chart under **06 → Data**. Select **Maps**, **Data**, **Videos**, **Images** or **References** at any stop. External collections and videos need internet access.
+**Explore online.** [Start the tour on GitHub Pages](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/), [turn the globe](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=waves&view=globe), [test a crowd’s estimate](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/#stop=crowd&tab=Data) or [change the 3D terrain](https://jltobias.github.io/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/storymap/relief.html). Select **Maps**, **Data**, **Videos**, **Images** or **References** at any stop. You can bookmark or share the address of a stop with its current tab and map view.
+
+**Local tour.** Download or clone this repository and open [storymap/index.html](storymap/index.html) in a browser. The timeline, maps, globe and chart work offline. External collections and videos need internet access.
 
 **Book and browser lab.** From the project directory in a Python environment with Jupyter commands on the path, run the following. The build executes the notebooks and assembles the site locally.
 
@@ -78,7 +80,7 @@ python -m http.server 8773 --bind 127.0.0.1 --directory _build/site
 
 Open `http://127.0.0.1:8773/`. Choose **Read chapter** for a worked example or **Run in JupyterLite** to edit it. The browser downloads its Python runtime on first use. Press **Shift+Enter** to run a cell. No AI account or API key is required. The source notebooks also run in ordinary Python 3 Jupyter environments.
 
-The linked tour, reader and lab follow [Geography of Knowledge and Power](https://github.com/jltobias/JupyterLite-Geography-of-Knowledge-and-Power-Age-of-AI) and [Ebola StoryMaps](https://github.com/jltobias/JupyterLite-Ebola-1976-2026-StoryMaps). This edition builds locally. No public deployment is assumed.
+The linked tour, reader and lab follow [Geography of Knowledge and Power](https://github.com/jltobias/JupyterLite-Geography-of-Knowledge-and-Power-Age-of-AI) and [Ebola StoryMaps](https://github.com/jltobias/JupyterLite-Ebola-1976-2026-StoryMaps). The [Pages workflow](.github/workflows/pages.yml) builds the site on each push to `main` and publishes `_build/site` after all chapters execute successfully. [View deployment history](https://github.com/jltobias/JupyterLite-Collective-Intelligence-in-the-Age-of-AI/actions/workflows/pages.yml).
 
 ## Sources and reuse
 

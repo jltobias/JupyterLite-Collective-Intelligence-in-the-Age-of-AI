@@ -132,8 +132,9 @@ def build():
     html = index.read_text(encoding="utf-8")
     if '<html lang="en">' not in html:
         raise RuntimeError("Cannot enable built navigation in the storymap")
-    index.write_text(html.replace('<html lang="en">', '<html lang="en" data-built="true">', 1),
-                     encoding="utf-8")
+    html = html.replace('<html lang="en">', '<html lang="en" data-built="true">', 1)
+    html = html.replace("../REFERENCES.md", "../REFERENCES.html").replace("../README.md", "../book/intro.html")
+    index.write_text(html, encoding="utf-8")
     (SITE / "index.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8"><title>Collective Intelligence</title>'
         '<meta http-equiv="refresh" content="0; url=storymap/">'
